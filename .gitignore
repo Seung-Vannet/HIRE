@@ -1,0 +1,63 @@
+# ============================================================
+# HIRE — Human-guided Intelligent Recruitment Engine
+# .gitignore
+# ============================================================
+
+# --- Python / Backend ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# --- Environment & Secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Database ---
+*.db
+*.sqlite
+*.sqlite3
+
+# --- Uploaded CV files (can be large & sensitive) ---
+uploads/
+cv_files/
+
+# --- Frontend / Node ---
+frontend/node_modules/
+frontend/dist/
+node_modules/
+
+# --- macOS ---
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# --- IDE / Editor ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*.suo
+
+# --- Docker ---
+*.log
+docker-compose.override.yml
+
+# --- Misc ---
+*.bak
+*.tmp
+temp/
+scratch/

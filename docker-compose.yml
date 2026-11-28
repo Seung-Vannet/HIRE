@@ -1,0 +1,47 @@
+version: "3.8"
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: cv_screener_backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PROJECT_NAME=CV Screener
+      - API_V1_STR=/api
+      - SECRET_KEY=change-this-in-production-cv-screener-super-secret-jwt-key
+      - DATABASE_URL=sqlite:///./cv_screener.db
+      - LLM_PROVIDER=mock
+      - LLM_MODEL=gpt-4o-mini
+      - OCR_ENABLED=false
+      - METHOD_D_ENABLED=false
+      - BACKEND_CORS_ORIGINS=["http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:3000", "http://localhost:80", "http://localhost"]
+    volumes:
+      - ./cv_screener.db:/app/cv_screener.db
+      - ./uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: cv_screener_frontend
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  cv_data:
+  cv_uploads:
